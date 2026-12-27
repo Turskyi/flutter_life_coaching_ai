@@ -31,7 +31,27 @@ class ChatRepositoryImpl implements ChatRepository {
       return chat.usesEnglishLanguage
           ? _processResponse(_restClient.sendEnglishWebChatMessage(request))
           : _processResponse(_restClient.sendUkrainianWebChatMessage(request));
-    } else if (Platform.isAndroid) {
+    } else if (Platform.isIOS) {
+      if (chat.user.isAnonymous) {
+        return chat.usesEnglishLanguage
+            ? _processResponse(
+                _restClient.sendAnonymousEnglishIosChatMessage(request),
+              )
+            : _processResponse(
+                _restClient.sendAnonymousUkrainianIosChatMessage(request),
+              );
+      } else {
+        return chat.usesEnglishLanguage
+            ? _processResponse(_restClient.sendEnglishIosChatMessage(request))
+            : _processResponse(
+                _restClient.sendUkrainianIosChatMessage(request),
+              );
+      }
+    } else if (Platform.isAndroid ||
+        Platform.isMacOS ||
+        Platform.isWindows ||
+        Platform.isLinux ||
+        (!Platform.isIOS && !kIsWeb)) {
       if (chat.user.isNotAnonymous) {
         return chat.usesEnglishLanguage
             ? _processResponse(
@@ -47,22 +67,6 @@ class ChatRepositoryImpl implements ChatRepository {
               )
             : _processResponse(
                 _restClient.sendUkrainianAndroidAnonymousChatMessage(request),
-              );
-      }
-    } else if (Platform.isIOS) {
-      if (chat.user.isAnonymous) {
-        return chat.usesEnglishLanguage
-            ? _processResponse(
-                _restClient.sendAnonymousEnglishIosChatMessage(request),
-              )
-            : _processResponse(
-                _restClient.sendAnonymousUkrainianIosChatMessage(request),
-              );
-      } else {
-        return chat.usesEnglishLanguage
-            ? _processResponse(_restClient.sendEnglishIosChatMessage(request))
-            : _processResponse(
-                _restClient.sendUkrainianIosChatMessage(request),
               );
       }
     } else {
