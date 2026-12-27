@@ -19,8 +19,16 @@ void main() {
       expect(User.anonymous.id, isEmpty);
     });
 
-    test('equality holds for same id', () {
-      expect(const User('x'), equals(const User('x')));
+    test('equality holds for same id and email', () {
+      expect(
+        const User('x', email: 'test@example.com'),
+        equals(const User('x', email: 'test@example.com')),
+      );
+    });
+
+    test('stores email property', () {
+      const User user = User('123', email: 'user@example.com');
+      expect(user.email, 'user@example.com');
     });
   });
 

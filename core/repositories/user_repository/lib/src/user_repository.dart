@@ -10,6 +10,7 @@ class UserRepository {
 
   User getUser() {
     final String userId = _preferences.getString(StorageKeys.userId.key) ?? '';
-    return User(userId);
+    final String email = _preferences.getString(StorageKeys.email.key) ?? '';
+    return User(userId, email: email);
   }
 }
