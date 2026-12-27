@@ -4,7 +4,8 @@ plugins {
     id("com.google.gms.google-services")
     // END: FlutterFire Configuration
     id "kotlin-android"
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin
+    // Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
     id 'com.google.firebase.crashlytics'
 }
@@ -12,16 +13,21 @@ plugins {
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file("local.properties")
 if (localPropertiesFile.exists()) {
-    localPropertiesFile.withReader("UTF-8") { reader -> localProperties.load(reader)
+    localPropertiesFile.withReader("UTF-8") {
+        reader -> localProperties.load(reader)
     }
 }
 
-def flutterVersionCode = localProperties.getProperty("flutter.versionCode")
+def flutterVersionCode = localProperties.getProperty(
+        "flutter.versionCode"
+)
 if (flutterVersionCode == null) {
     flutterVersionCode = "1.0.0"
 }
 
-def flutterVersionName = localProperties.getProperty("flutter.versionName")
+def flutterVersionName = localProperties.getProperty(
+        "flutter.versionName"
+)
 if (flutterVersionName == null) {
     flutterVersionName = "1.0.0"
 }
@@ -36,15 +42,31 @@ if (keyPropertiesFile.exists()) {
 }
 
 // Debug environment variables.
-def signingKeyDebugPath = keyProperties.getProperty('dev.SIGNING_KEY_DEBUG_PATH') ?: rootProject.SIGNING_KEY_DEBUG_PATH
-def signingKeyDebugPassword = keyProperties.getProperty('dev.SIGNING_KEY_DEBUG_PASSWORD') ?: rootProject.SIGNING_KEY_DEBUG_PASSWORD
-def signingKeyDebugKey = keyProperties.getProperty('dev.SIGNING_KEY_DEBUG_KEY') ?: rootProject.SIGNING_KEY_DEBUG_KEY
-def signingKeyDebugKeyPassword = keyProperties.getProperty('dev.SIGNING_KEY_DEBUG_KEY_PASSWORD') ?: rootProject.SIGNING_KEY_DEBUG_KEY_PASSWORD
+def signingKeyDebugPath = keyProperties.getProperty(
+        'dev.SIGNING_KEY_DEBUG_PATH'
+) ?: rootProject.SIGNING_KEY_DEBUG_PATH
+def signingKeyDebugPassword = keyProperties.getProperty(
+        'dev.SIGNING_KEY_DEBUG_PASSWORD'
+) ?: rootProject.SIGNING_KEY_DEBUG_PASSWORD
+def signingKeyDebugKey = keyProperties.getProperty(
+        'dev.SIGNING_KEY_DEBUG_KEY'
+) ?: rootProject.SIGNING_KEY_DEBUG_KEY
+def signingKeyDebugKeyPassword = keyProperties.getProperty(
+        'dev.SIGNING_KEY_DEBUG_KEY_PASSWORD'
+) ?: rootProject.SIGNING_KEY_DEBUG_KEY_PASSWORD
 // Release environment variables.
-def signingKeyReleasePath = keyProperties.getProperty('production.SIGNING_KEY_RELEASE_PATH') ?: rootProject.SIGNING_KEY_RELEASE_PATH
-def signingKeyReleasePassword = keyProperties.getProperty('production.SIGNING_KEY_RELEASE_PASSWORD') ?: rootProject.SIGNING_KEY_RELEASE_PASSWORD
-def signingKeyReleaseKey = keyProperties.getProperty('production.SIGNING_KEY_RELEASE_KEY') ?: rootProject.SIGNING_KEY_RELEASE_KEY
-def signingKeyReleaseKeyPassword = keyProperties.getProperty('production.SIGNING_KEY_RELEASE_KEY_PASSWORD') ?: rootProject.SIGNING_KEY_RELEASE_KEY_PASSWORD
+def signingKeyReleasePath = keyProperties.getProperty(
+        'production.SIGNING_KEY_RELEASE_PATH'
+) ?: rootProject.SIGNING_KEY_RELEASE_PATH
+def signingKeyReleasePassword = keyProperties.getProperty(
+        'production.SIGNING_KEY_RELEASE_PASSWORD'
+) ?: rootProject.SIGNING_KEY_RELEASE_PASSWORD
+def signingKeyReleaseKey = keyProperties.getProperty(
+        'production.SIGNING_KEY_RELEASE_KEY'
+) ?: rootProject.SIGNING_KEY_RELEASE_KEY
+def signingKeyReleaseKeyPassword = keyProperties.getProperty(
+        'production.SIGNING_KEY_RELEASE_KEY_PASSWORD'
+) ?: rootProject.SIGNING_KEY_RELEASE_KEY_PASSWORD
 
 android {
     namespace = rootProject.applicationId
@@ -124,7 +146,9 @@ android {
     buildTypes {
         release {
             minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt'
+            ),
                     'proguard-rules.pro'
             signingConfig = signingConfigs.production
         }
@@ -148,7 +172,7 @@ dependencies {
 
     //noinspection GradleDependency
     implementation 'com.google.firebase:firebase-analytics:21.5.0'
-    implementation 'com.google.firebase:firebase-crashlytics:20.1.1'
+    implementation 'com.google.firebase:firebase-crashlytics:21.1.1'
 }
 
 subprojects {
