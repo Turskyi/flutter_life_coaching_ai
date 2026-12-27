@@ -7,8 +7,8 @@ part 'goal.g.dart';
 class Goal {
   const Goal({
     required this.title,
-    required this.content,
     required this.userId,
+    this.content,
     this.id = '',
     this.createdAt,
     this.updatedAt,
@@ -23,7 +23,7 @@ class Goal {
   @JsonKey(name: 'title')
   final String title;
   @JsonKey(name: 'content')
-  final String content;
+  final String? content;
   @JsonKey(name: 'createdAt')
   final DateTime? createdAt;
   @JsonKey(name: 'updatedAt')

@@ -57,7 +57,10 @@ class GoalCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(goal.content, style: const TextStyle(fontSize: 16)),
+                  Text(
+                    goal.content ?? '',
+                    style: const TextStyle(fontSize: 16),
+                  ),
                 ],
               ),
             ),

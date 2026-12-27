@@ -30,7 +30,7 @@ void main() {
         userId: '1',
       );
 
-      final Map<String, String> json = <String, String>{
+      final Map<String, dynamic> json = <String, dynamic>{
         'id': goal.id,
         'title': goal.title,
         'content': goal.content,
@@ -52,6 +52,20 @@ void main() {
       expect(deserializedGoal.content, goal.content);
       expect(deserializedGoal.createdAt, goal.createdAt);
       expect(deserializedGoal.updatedAt, goal.updatedAt);
+    });
+
+    test('should correctly handle null content in JSON', () {
+      final Map<String, dynamic> json = <String, dynamic>{
+        'id': '1',
+        'title': 'Test Goal',
+        'content': null,
+        'userId': '1',
+        'createdAt': DateTime.now().toIso8601String(),
+        'updatedAt': DateTime.now().toIso8601String(),
+      };
+
+      final Goal goal = Goal.fromJson(json);
+      expect(goal.content, isNull);
     });
   });
 }

@@ -10,10 +10,10 @@ class GoalResponse extends Goal {
   const GoalResponse({
     required super.id,
     required super.title,
-    required super.content,
     required super.userId,
     required DateTime super.createdAt,
     required DateTime super.updatedAt,
+    super.content,
   });
 
   factory GoalResponse.fromJson(Map<String, dynamic> json) =>
