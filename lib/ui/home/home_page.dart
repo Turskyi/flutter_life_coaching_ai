@@ -180,6 +180,7 @@ class HomePage extends StatelessWidget {
                 title: Text(translate('languages.en')),
                 onTap: () {
                   changeLocale(context, 'en');
+                  settingsRepository.saveLanguageIsoCode('en');
                   Navigator.pop(context);
                 },
               ),
@@ -188,6 +189,7 @@ class HomePage extends StatelessWidget {
                 title: Text(translate('languages.uk')),
                 onTap: () {
                   changeLocale(context, 'uk');
+                  settingsRepository.saveLanguageIsoCode('uk');
                   Navigator.pop(context);
                 },
               ),

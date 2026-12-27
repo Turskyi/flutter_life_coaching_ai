@@ -67,13 +67,7 @@ void _chatStateListener(BuildContext context, ChatState state) {
     );
     final Language savedLanguage = state.language;
     if (currentLanguage != savedLanguage) {
-      changeLocale(context, savedLanguage.isoLanguageCode)
-      // The returned value in `then` is always `null`.
-      .then((Object? _) {
-        if (context.mounted) {
-          context.read<ChatBloc>().add(ChangeLanguageEvent(savedLanguage));
-        }
-      });
+      context.read<ChatBloc>().add(ChangeLanguageEvent(currentLanguage));
     }
   } else if (state is FeedbackError) {
     ScaffoldMessenger.of(context).showSnackBar(

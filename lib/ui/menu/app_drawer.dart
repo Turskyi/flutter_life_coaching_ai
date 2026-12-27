@@ -5,6 +5,7 @@ import 'package:flutter_translate/flutter_translate.dart';
 import 'package:get_it/get_it.dart';
 import 'package:lifecoach/application_services/blocs/authentication/authentication.dart';
 import 'package:lifecoach/application_services/blocs/goals/goals_bloc.dart';
+import 'package:lifecoach/domain_services/settings_repository.dart';
 import 'package:lifecoach/infrastructure/services/theme_service.dart';
 import 'package:lifecoach/res/constants.dart' as constants;
 import 'package:lifecoach/router/app_route.dart';
@@ -186,6 +187,7 @@ class AppDrawer extends StatelessWidget {
                 title: Text(translate('languages.en')),
                 onTap: () {
                   changeLocale(context, 'en');
+                  GetIt.I<SettingsRepository>().saveLanguageIsoCode('en');
                   Navigator.pop(context);
                 },
               ),
@@ -194,6 +196,7 @@ class AppDrawer extends StatelessWidget {
                 title: Text(translate('languages.uk')),
                 onTap: () {
                   changeLocale(context, 'uk');
+                  GetIt.I<SettingsRepository>().saveLanguageIsoCode('uk');
                   Navigator.pop(context);
                 },
               ),
