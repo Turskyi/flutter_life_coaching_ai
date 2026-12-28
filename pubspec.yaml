@@ -41,7 +41,7 @@ dependencies:
   clerk_auth: ^0.0.18-beta
   collection: ^1.19.1
   cookie_jar: ^4.0.9
-  dio: ^5.11.1
+  dio: ^5.12.0
   dio_cookie_manager: ^3.5.0
   envied: ^1.3.11
   equatable: ^3.0.0
@@ -90,7 +90,7 @@ dependencies:
     path: core/repositories/user_repository
 
 dev_dependencies:
-  # Do not set `any` (resolves broken 2.16.1 with analyzer 14.7+) or `>=2.17.0`
+  # Do not set `any` (resolves broken 2.16.1 with analyzer 14.7+) or `>=2.17.2`
   # (incompatible with injectable_generator 3.1.4 requiring build ^4.0.4).
   build_runner: ^2.16.2
 
