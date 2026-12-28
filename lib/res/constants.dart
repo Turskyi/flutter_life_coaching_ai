@@ -1,6 +1,7 @@
 const String kDomain = 'lifecoaching-ai.com';
 const String privacyEmail = 'privacy@$kDomain';
 const String website = 'https://$kDomain';
+final Uri kOfficialWebsiteUri = Uri.parse(website);
 const String baseUrl = '$website/api/';
 const String supportEmail = 'support@$kDomain';
 const String kResendEmailDomain = kDomain;
@@ -27,6 +28,7 @@ const String feedbackEmailSender =
 const String mailToScheme = 'mailto';
 const String subjectParameter = 'subject';
 const String bodyParameter = 'body';
+const String urlParameter = 'url';
 const String telegramUrl = 'https://t.me/+ooDZkd_gKbFmOGM6';
 const String aiModel = 'OpenAI (GPT-4o-mini)';
 const String aiConsentKey = 'ai_consent_given';

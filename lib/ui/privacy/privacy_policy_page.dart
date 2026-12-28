@@ -244,9 +244,11 @@ class PrivacyPolicyPage extends StatelessWidget {
           text: TextSpan(
             text: translate(
               'privacy.error_launch',
-              args: <String, Object?>{'url': url.path},
+              args: <String, Object?>{constants.urlParameter: url.path},
             ),
-            style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onInverseSurface,
+            ),
             children: <InlineSpan>[
               TextSpan(text: translate('privacy.error_copy_instruction')),
               TextSpan(

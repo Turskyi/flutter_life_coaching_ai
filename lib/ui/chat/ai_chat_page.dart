@@ -77,7 +77,6 @@ class _AiChatPageState extends State<AiChatPage> {
           }
 
           Widget errorDisplayWidget;
-          const String officialWebsiteUrl = constants.website;
 
           if (kIsWeb) {
             errorDisplayWidget = SelectableText.rich(
@@ -90,18 +89,20 @@ class _AiChatPageState extends State<AiChatPage> {
                   TextSpan(text: translate('chat.something_went_wrong')),
                   TextSpan(text: translate('chat.please_use_official_website')),
                   TextSpan(
-                    text: officialWebsiteUrl,
+                    text: constants.website,
                     style: TextStyle(
                       decoration: TextDecoration.underline,
                       color: Theme.of(context).colorScheme.primary,
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap = () async {
-                        final Uri url = Uri.parse(officialWebsiteUrl);
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(url, webOnlyWindowName: '_blank');
+                        if (await canLaunchUrl(constants.kOfficialWebsiteUri)) {
+                          await launchUrl(
+                            constants.kOfficialWebsiteUri,
+                            webOnlyWindowName: '_blank',
+                          );
                         } else {
-                          debugPrint('Could not launch $officialWebsiteUrl');
+                          debugPrint('Could not launch ${constants.website}');
                         }
                       },
                   ),

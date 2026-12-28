@@ -129,6 +129,15 @@ can be productive in this repo.
 - When changing route arguments, check how
   `ModalRoute.of(context)?.settings.arguments` is used (see reset password route
   in `router.dart`).
+- `flutter_translate` nested key paths: `flutter_translate` maps nested JSON
+  objects in `assets/i18n/*.json` using dot-notation keys (e.g. `"privacy":
+  { "error_copy_instruction": "..." }` is resolved via
+  `translate('privacy.error_copy_instruction')`). Always inspect the full JSON
+  hierarchy in `assets/i18n/*.json` to derive the exact key path.
+- SnackBar text contrast: Flutter Material 3 `SnackBar` uses
+  `colorScheme.inverseSurface` as its background. Use `colorScheme.onInverseSurface`
+  for regular text inside a `SnackBar` (avoid `onBackground` or `onPrimary`)
+  and `colorScheme.primary` for links to ensure high contrast in all themes.
 
 Reference files: `lib/main.dart`, `lib/di/injector.dart`,
 `lib/router/router.dart`, `lib/domain_services/ai_consent_repository.dart`,

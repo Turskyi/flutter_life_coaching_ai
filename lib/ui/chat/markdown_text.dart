@@ -2,6 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_translate/flutter_translate.dart';
+import 'package:lifecoach/res/constants.dart' as constants;
 import 'package:url_launcher/url_launcher.dart';
 
 class MarkdownText extends StatelessWidget {
@@ -49,18 +51,23 @@ class MarkdownText extends StatelessWidget {
     }
   }
 
-  void _showErrorSnackBar({required BuildContext context, required Uri url}) {
-    ScaffoldMessenger.of(context).showSnackBar(
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> _showErrorSnackBar({
+    required BuildContext context,
+    required Uri url,
+  }) {
+    return ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: RichText(
           text: TextSpan(
-            text: 'Could not launch ${url.path}. ',
-            style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+            text: translate(
+              'privacy.error_launch',
+              args: <String, Object?>{constants.urlParameter: url.path},
+            ),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onInverseSurface,
+            ),
             children: <InlineSpan>[
-              const TextSpan(
-                text:
-                    'You can copy this link and paste it into your browser:\n',
-              ),
+              TextSpan(text: translate('privacy.error_copy_instruction')),
               TextSpan(
                 text: url.toString(),
                 style: TextStyle(
@@ -69,16 +76,18 @@ class MarkdownText extends StatelessWidget {
                   decoration: TextDecoration.underline,
                 ),
                 recognizer: TapGestureRecognizer()
-                  ..onTap = () =>
-                      Clipboard.setData(ClipboardData(text: url.toString())),
+                  ..onTap = () {
+                    Clipboard.setData(ClipboardData(text: url.toString()));
+                  },
               ),
             ],
           ),
         ),
         action: SnackBarAction(
-          label: 'Copy',
-          onPressed: () =>
-              Clipboard.setData(ClipboardData(text: url.toString())),
+          label: translate('privacy.copy_label'),
+          onPressed: () {
+            Clipboard.setData(ClipboardData(text: url.toString()));
+          },
         ),
         // Extended duration for readability.
         duration: const Duration(seconds: 10),
