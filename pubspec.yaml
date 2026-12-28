@@ -64,7 +64,6 @@ dependencies:
       url: https://github.com/Javernaver/flutter_translate.git
       ref: master
 
-  fluttertoast: ^10.0.3
   formz: ^0.8.1
   get_it: ^9.3.0
   http: ^1.7.0

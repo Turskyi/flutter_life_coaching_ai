@@ -55,8 +55,7 @@ can be productive in this repo.
 - File organization: Prefer one class per file. Common sense exceptions allowed
   for related small classes like BLoC states/events or the `State` of a
   `StatefulWidget`.
-- Error handling: Never leave empty catch blocks (e.g. `catch (_) {}`). Always log,
-  record, or handle caught exceptions meaningfully.
+- Error handling: Never use empty catch blocks (e.g. `catch (_) {}`) as crutches. Always check supported platforms and provide alternative implementations for unsupported platforms rather than swallowing errors with empty catch blocks. Always log, record, or handle caught exceptions meaningfully.
 
 5) Integration points & external dependencies
 
