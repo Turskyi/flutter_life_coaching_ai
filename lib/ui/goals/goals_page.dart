@@ -71,27 +71,58 @@ class _GoalsPageState extends State<GoalsPage> {
               ),
             );
           } else if (state.goals.isEmpty) {
-            return Center(child: Text(translate('goals.no_goals')));
+            return RefreshIndicator(
+              onRefresh: () async {
+                final GoalsBloc goalsBloc = context.read<GoalsBloc>();
+                goalsBloc.add(const LoadGoals());
+                await goalsBloc.stream.firstWhere(
+                  (GoalsState state) =>
+                      state is GoalsLoaded || state is GoalsError,
+                );
+              },
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: <Widget>[
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.7,
+                    child: Center(child: Text(translate('goals.no_goals'))),
+                  ),
+                ],
+              ),
+            );
           } else {
             final List<Goal> allGoals = state.goals;
             const double axisSpacing = 16.0;
-            return GridView.builder(
-              padding: const EdgeInsets.all(16.0),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: MediaQuery.of(context).size.width > 600 ? 3 : 2,
-                crossAxisSpacing: axisSpacing,
-                mainAxisSpacing: axisSpacing,
-              ),
-              itemCount: state is CreatingGoal
-                  ? allGoals.length + 1
-                  : allGoals.length,
-              itemBuilder: (_, int index) {
-                if (state is CreatingGoal && index == allGoals.length) {
-                  return const ShimmerGoal();
-                }
-                final Goal goal = allGoals[index];
-                return GoalWidget(goal: goal);
+            return RefreshIndicator(
+              onRefresh: () async {
+                final GoalsBloc goalsBloc = context.read<GoalsBloc>();
+                goalsBloc.add(const LoadGoals());
+                await goalsBloc.stream.firstWhere(
+                  (GoalsState state) =>
+                      state is GoalsLoaded || state is GoalsError,
+                );
               },
+              child: GridView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(16.0),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: MediaQuery.of(context).size.width > 600
+                      ? 3
+                      : 2,
+                  crossAxisSpacing: axisSpacing,
+                  mainAxisSpacing: axisSpacing,
+                ),
+                itemCount: state is CreatingGoal
+                    ? allGoals.length + 1
+                    : allGoals.length,
+                itemBuilder: (_, int index) {
+                  if (state is CreatingGoal && index == allGoals.length) {
+                    return const ShimmerGoal();
+                  }
+                  final Goal goal = allGoals[index];
+                  return GoalWidget(goal: goal);
+                },
+              ),
             );
           }
         },
