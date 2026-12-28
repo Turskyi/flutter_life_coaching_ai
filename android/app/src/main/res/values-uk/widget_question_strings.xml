@@ -4,4 +4,6 @@
     <string name="widget_question_refresh">Інше питання</string>
     <string name="widget_question_hint">Натисніть, щоб відповісти</string>
     <string name="widget_question_preview">Якби ви могли досягти лише однієї мети за 24 години, яка мала б найбільший позитивний ефект на ваше життя?</string>
+    <string name="widget_question_context_question_preview">Що ви вивчили минулого тижня?</string>
+    <string name="widget_question_context_preview">Якщо на це важко відповісти, настав час для змін. Ваш вік не має значення, ви повинні дізнаватися щось нове щотижня.</string>
 </resources>

@@ -1,4 +1,10 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <corners android:radius="20dp" />
-    <solid android:color="@color/widget_question_background" />
+    <corners android:radius="24dp" />
+    <gradient
+        android:angle="315"
+        android:centerColor="@color/widget_question_gradient_middle"
+        android:centerX="0.52"
+        android:endColor="@color/widget_question_gradient_end"
+        android:startColor="@color/widget_question_gradient_start"
+        android:type="linear" />
 </shape>

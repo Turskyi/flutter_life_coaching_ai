@@ -84,12 +84,21 @@ class LifeCoachQuestionWidget : AppWidgetProvider() {
                 R.id.widget_question,
                 android.util.TypedValue.COMPLEX_UNIT_SP,
                 when {
-                    isSmall -> 12f
-                    isLarge -> 20f
-                    else -> 17f
+                    isSmall -> 18f
+                    isLarge -> 28f
+                    else -> 22f
                 },
             )
-            views.setInt(R.id.widget_question, "setMaxLines", if (isSmall) 10 else 6)
+            views.setInt(R.id.widget_question, "setMaxLines", 12)
+            views.setViewVisibility(
+                R.id.widget_watermark,
+                if (isSmall) View.GONE else View.VISIBLE,
+            )
+            views.setTextViewTextSize(
+                R.id.widget_watermark,
+                android.util.TypedValue.COMPLEX_UNIT_SP,
+                if (isLarge) 250f else 165f,
+            )
             val contextText = question.context(selection.language)
             views.setViewVisibility(
                 R.id.widget_context,
