@@ -153,9 +153,9 @@ class _GoalsPageState extends State<GoalsPage> {
       );
     } else if (state is GoalDeleted) {
       final String message = state.message;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     } else if (state is FeedbackState) {
       _showFeedbackUi();
     } else if (state is FeedbackSent) {

@@ -178,9 +178,9 @@ class _AppViewState extends State<AppView> {
 
         if (status.message.isNotEmpty) {
           final String message = status.message;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(message)));
         }
       case UnknownAuthenticationStatus():
         break;
