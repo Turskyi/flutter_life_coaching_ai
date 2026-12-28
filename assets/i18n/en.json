@@ -271,6 +271,7 @@
   },
   "goals": {
     "title": "Goals",
+    "refresh": "Refresh",
     "no_goals": "You don't have any goals yet. Why don't you create one?",
     "add_goal": "Add Goal",
     "edit_goal": "Edit Goal",

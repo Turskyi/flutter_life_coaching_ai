@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lifecoach/application_services/blocs/goals/goals_bloc.dart';
+import 'package:lifecoach/ui/chat/markdown_text.dart';
 import 'package:lifecoach/ui/goals/add_edit_goal_dialog.dart';
 import 'package:models/models.dart';
 
@@ -57,7 +58,10 @@ class GoalCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(goal.content, style: const TextStyle(fontSize: 16)),
+                  MarkdownText(
+                    text: goal.content ?? '',
+                    style: const TextStyle(fontSize: 16),
+                  ),
                 ],
               ),
             ),

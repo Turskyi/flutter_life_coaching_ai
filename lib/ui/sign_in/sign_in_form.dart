@@ -124,7 +124,6 @@ class _SignInFormState extends State<SignInForm> {
   void _signInStateListener(BuildContext context, SignInState state) {
     if (state.status.isFailure || state is SignInErrorState) {
       Widget contentWidget;
-      const String officialWebsiteUrl = constants.website;
       if (kIsWeb) {
         contentWidget = SelectableText.rich(
           TextSpan(
@@ -133,22 +132,24 @@ class _SignInFormState extends State<SignInForm> {
               TextSpan(
                 text: translate('sign_in.use_website'),
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.onBackground,
+                  color: Theme.of(context).colorScheme.onInverseSurface,
                 ),
               ),
               TextSpan(
-                text: officialWebsiteUrl,
+                text: constants.website,
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.onPrimary,
+                  color: Theme.of(context).colorScheme.primary,
                   decoration: TextDecoration.underline,
                 ),
                 recognizer: TapGestureRecognizer()
                   ..onTap = () async {
-                    final Uri url = Uri.parse(officialWebsiteUrl);
-                    if (await canLaunchUrl(url)) {
-                      await launchUrl(url, webOnlyWindowName: '_blank');
+                    if (await canLaunchUrl(constants.kOfficialWebsiteUri)) {
+                      await launchUrl(
+                        constants.kOfficialWebsiteUri,
+                        webOnlyWindowName: '_blank',
+                      );
                     } else {
-                      debugPrint('Could not launch $officialWebsiteUrl');
+                      debugPrint('Could not launch ${constants.website}');
                     }
                   },
               ),

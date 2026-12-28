@@ -14,4 +14,7 @@ ChatRequest _$ChatRequestFromJson(Map<String, dynamic> json) => ChatRequest(
 );
 
 Map<String, dynamic> _$ChatRequestToJson(ChatRequest instance) =>
-    <String, dynamic>{'messages': instance.messages, 'userId': instance.userId};
+    <String, dynamic>{
+      'messages': instance.messages.map((e) => e.toJson()).toList(),
+      'userId': instance.userId,
+    };

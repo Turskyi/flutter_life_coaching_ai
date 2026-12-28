@@ -14,5 +14,4 @@ Map<String, dynamic> _$GoalRequestToJson(GoalRequest instance) =>
       'content': instance.content,
       'createdAt': instance.createdAt?.toIso8601String(),
       'updatedAt': instance.updatedAt?.toIso8601String(),
-      'hashCode': instance.hashCode,
     };

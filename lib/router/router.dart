@@ -5,6 +5,7 @@ import 'package:lifecoach/application_services/blocs/chat/bloc/chat_bloc.dart';
 import 'package:lifecoach/application_services/blocs/goals/goals_bloc.dart';
 import 'package:lifecoach/domain_services/settings_repository.dart';
 import 'package:lifecoach/router/app_route.dart';
+import 'package:lifecoach/router/widget_question_chat_route_arguments.dart';
 import 'package:lifecoach/ui/about/about_page.dart';
 import 'package:lifecoach/ui/chat/ai_chat_page.dart';
 import 'package:lifecoach/ui/expectations/expectations_page.dart';
@@ -27,13 +28,26 @@ Map<String, WidgetBuilder> buildAppRoutes({
     AppRoute.home.path: (BuildContext _) {
       return HomePage(settingsRepository: settingsRepository);
     },
-    AppRoute.chat.path: (BuildContext _) => BlocProvider<ChatBloc>.value(
-      value: chatBloc..add(const LoadingInitialChatStateEvent()),
-      child: const BlocListener<ChatBloc, ChatState>(
-        listener: _chatStateListener,
-        child: AiChatPage(),
-      ),
-    ),
+    AppRoute.chat.path: (BuildContext context) {
+      final Object? arguments = ModalRoute.of(context)?.settings.arguments;
+      final WidgetQuestionChatRouteArguments? widgetArguments =
+          arguments is WidgetQuestionChatRouteArguments ? arguments : null;
+      final bool isWidgetQuestion = widgetArguments != null;
+      final ChatEvent loadingEvent = widgetArguments == null
+          ? const LoadingInitialChatStateEvent()
+          : OpenWidgetQuestionChatEvent(
+              questionId: widgetArguments.questionId,
+              instanceId: widgetArguments.instanceId,
+            );
+      chatBloc.add(loadingEvent);
+      return BlocProvider<ChatBloc>.value(
+        value: chatBloc,
+        child: BlocListener<ChatBloc, ChatState>(
+          listener: _chatStateListener,
+          child: AiChatPage(autofocusInput: isWidgetQuestion),
+        ),
+      );
+    },
     AppRoute.goals.path: (BuildContext _) => BlocProvider<GoalsBloc>.value(
       value: goalsBloc..add(const LoadGoals()),
       child: const GoalsPage(),
@@ -67,13 +81,7 @@ void _chatStateListener(BuildContext context, ChatState state) {
     );
     final Language savedLanguage = state.language;
     if (currentLanguage != savedLanguage) {
-      changeLocale(context, savedLanguage.isoLanguageCode)
-      // The returned value in `then` is always `null`.
-      .then((Object? _) {
-        if (context.mounted) {
-          context.read<ChatBloc>().add(ChangeLanguageEvent(savedLanguage));
-        }
-      });
+      context.read<ChatBloc>().add(ChangeLanguageEvent(currentLanguage));
     }
   } else if (state is FeedbackError) {
     ScaffoldMessenger.of(context).showSnackBar(

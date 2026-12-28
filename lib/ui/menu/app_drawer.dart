@@ -5,9 +5,11 @@ import 'package:flutter_translate/flutter_translate.dart';
 import 'package:get_it/get_it.dart';
 import 'package:lifecoach/application_services/blocs/authentication/authentication.dart';
 import 'package:lifecoach/application_services/blocs/goals/goals_bloc.dart';
+import 'package:lifecoach/domain_services/settings_repository.dart';
 import 'package:lifecoach/infrastructure/services/theme_service.dart';
 import 'package:lifecoach/res/constants.dart' as constants;
 import 'package:lifecoach/router/app_route.dart';
+import 'package:lifecoach/ui/common/app_version.dart';
 import 'package:lifecoach/ui/privacy/privacy_policy_page.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -23,10 +25,6 @@ class AppDrawer extends StatelessWidget {
         children: <Widget>[
           DrawerHeader(
             decoration: BoxDecoration(
-              image: const DecorationImage(
-                image: AssetImage('${constants.imagePath}logo-no-bg.png'),
-                fit: BoxFit.contain,
-              ),
               gradient: LinearGradient(
                 colors: <Color>[
                   colorScheme.onPrimary,
@@ -37,7 +35,47 @@ class AppDrawer extends StatelessWidget {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: const SizedBox.shrink(),
+            child: BlocBuilder<AuthenticationBloc, AuthenticationState>(
+              builder: (BuildContext context, AuthenticationState state) {
+                final String email = state.user.email;
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Expanded(
+                      child: Image.asset(
+                        '${constants.imagePath}logo-no-bg.png',
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    if (email.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Icon(
+                            Icons.account_circle,
+                            size: 16,
+                            color: colorScheme.onSurface.withOpacity(0.7),
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              email,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colorScheme.onSurface.withOpacity(0.9),
+                                fontWeight: FontWeight.w500,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.language),
@@ -113,6 +151,14 @@ class AppDrawer extends StatelessWidget {
               );
             },
           ),
+          const SizedBox(height: 16),
+          const SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: 16.0),
+              child: AppVersion(),
+            ),
+          ),
         ],
       ),
     );
@@ -141,6 +187,7 @@ class AppDrawer extends StatelessWidget {
                 title: Text(translate('languages.en')),
                 onTap: () {
                   changeLocale(context, 'en');
+                  GetIt.I<SettingsRepository>().saveLanguageIsoCode('en');
                   Navigator.pop(context);
                 },
               ),
@@ -149,6 +196,7 @@ class AppDrawer extends StatelessWidget {
                 title: Text(translate('languages.uk')),
                 onTap: () {
                   changeLocale(context, 'uk');
+                  GetIt.I<SettingsRepository>().saveLanguageIsoCode('uk');
                   Navigator.pop(context);
                 },
               ),

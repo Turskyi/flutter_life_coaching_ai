@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:developer';
 
 import 'package:authentication_repository/src/authentication_status.dart';
 import 'package:authentication_repository/src/env/env.dart';
@@ -24,6 +26,63 @@ class AuthenticationRepository {
   clerk.Auth? _auth;
 
   Stream<AuthenticationStatus> get status async* {
+    await _authInit();
+
+    String storedEmail = _preferences.getString(StorageKeys.email.key) ?? '';
+    final String token =
+        _preferences.getString(StorageKeys.authToken.key) ?? '';
+
+    if (storedEmail.isEmpty && token.isNotEmpty) {
+      final String? jwtEmail = _extractEmailFromJwt(token);
+      if (jwtEmail != null && jwtEmail.isNotEmpty) {
+        await _saveEmail(jwtEmail);
+        storedEmail = jwtEmail;
+      }
+    }
+
+    if (storedEmail.isEmpty) {
+      try {
+        await _auth?.refreshClient();
+        final String? clerkEmail = _auth?.client.user?.email;
+        if (clerkEmail?.isNotEmpty == true) {
+          await _saveEmail(clerkEmail!);
+          storedEmail = clerkEmail;
+        }
+      } catch (e, st) {
+        log(
+          'Error refreshing Clerk client to recover user email',
+          error: e,
+          stackTrace: st,
+        );
+      }
+    }
+
+    if (storedEmail.isEmpty && token.isNotEmpty) {
+      try {
+        final dynamic response = await (_restClient as dynamic)
+            .getClientSession('Bearer $token', '__session=$token');
+        final dynamic sessions = response?.clientResponse?.sessions;
+        if (sessions != null && sessions.isNotEmpty) {
+          final dynamic user = sessions.first.userResponse;
+          final dynamic emailAddresses = user?.emailAddresses;
+          if (emailAddresses != null && emailAddresses.isNotEmpty) {
+            final String? clerkEmail =
+                emailAddresses.first.emailAddress as String?;
+            if (clerkEmail != null && clerkEmail.isNotEmpty) {
+              await _saveEmail(clerkEmail);
+              storedEmail = clerkEmail;
+            }
+          }
+        }
+      } catch (e, st) {
+        log(
+          'Error calling getClientSession to recover user email',
+          error: e,
+          stackTrace: st,
+        );
+      }
+    }
+
     final bool isAuthenticated = _checkInitialAuthenticationStatus();
 
     if (isAuthenticated) {
@@ -143,6 +202,10 @@ class AuthenticationRepository {
 
       if (userId?.isNotEmpty == true) {
         await _saveUserId(userId ?? '');
+        final String? clerkEmail = clerkClient?.user?.email;
+        if (clerkEmail?.isNotEmpty == true) {
+          await _saveEmail(clerkEmail!);
+        }
         _controller.add(AuthenticationStatus.authenticated());
         await _removeSignUpId();
       } else {
@@ -290,5 +353,33 @@ class AuthenticationRepository {
     if (activeSignUpId != storedSignUpId) {
       await _removeSignUpId();
     }
+  }
+
+  String? _extractEmailFromJwt(String token) {
+    try {
+      final List<String> parts = token.split('.');
+      if (parts.length >= 2) {
+        final String payload = parts[1];
+        final String normalized = base64Url.normalize(payload);
+        final String decoded = utf8.decode(base64Url.decode(normalized));
+        final Map<String, dynamic> json =
+            jsonDecode(decoded) as Map<String, dynamic>;
+
+        if (json['email'] is String && (json['email'] as String).isNotEmpty) {
+          return json['email'] as String;
+        }
+        if (json['email_address'] is String &&
+            (json['email_address'] as String).isNotEmpty) {
+          return json['email_address'] as String;
+        }
+      }
+    } catch (e, st) {
+      log(
+        'Error decoding JWT payload for user email',
+        error: e,
+        stackTrace: st,
+      );
+    }
+    return null;
   }
 }

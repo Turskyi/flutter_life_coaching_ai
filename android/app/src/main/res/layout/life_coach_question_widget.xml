@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_question_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/life_coach_question_widget_background"
+    android:clickable="true"
+    android:clipChildren="true"
+    android:clipToPadding="false"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/widget_watermark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="-14dp"
+        android:layout_marginBottom="-44dp"
+        android:fontFamily="sans"
+        android:importantForAccessibility="no"
+        android:includeFontPadding="false"
+        android:text="?"
+        android:textColor="@color/widget_question_watermark"
+        android:textSize="200sp"
+        android:textStyle="bold"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:id="@+id/widget_question_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans"
+                android:maxLines="2"
+                android:text="@string/widget_question_name"
+                android:textColor="@color/widget_question_header"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/widget_refresh"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/life_coach_question_refresh_background"
+                android:contentDescription="@string/widget_question_refresh"
+                android:padding="14dp"
+                android:src="@drawable/ic_widget_refresh"
+                android:tint="@color/widget_question_accent" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_question"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="30sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:ellipsize="end"
+            android:fontFamily="sans"
+            android:gravity="top|start"
+            android:includeFontPadding="false"
+            android:maxLines="12"
+            android:paddingTop="8dp"
+            android:text="@string/widget_question_preview"
+            android:textColor="@color/widget_question_text"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:targetApi="o"
+            tools:text="@string/widget_question_context_question_preview" />
+
+        <TextView
+            android:id="@+id/widget_context"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:fontFamily="sans"
+            android:maxLines="4"
+            android:textColor="@color/widget_question_context"
+            android:textSize="12sp"
+            android:visibility="gone"
+            tools:text="@string/widget_question_context_preview"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/widget_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans"
+            android:gravity="end"
+            android:text="@string/widget_question_hint"
+            android:textColor="@color/widget_question_hint"
+            android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>

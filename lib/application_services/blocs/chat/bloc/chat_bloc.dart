@@ -11,7 +11,10 @@ import 'package:flutter_translate/flutter_translate.dart';
 import 'package:injectable/injectable.dart';
 import 'package:lifecoach/domain_services/chat_repository.dart';
 import 'package:lifecoach/domain_services/settings_repository.dart';
+import 'package:lifecoach/infrastructure/data_sources/local/widget_question_chat_record.dart';
+import 'package:lifecoach/infrastructure/data_sources/local/widget_question_chat_store.dart';
 import 'package:lifecoach/res/constants.dart' as constants;
+import 'package:lifecoach/ui/home/life_coach_question.dart';
 import 'package:models/models.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -22,14 +25,20 @@ part 'chat_state.dart';
 
 @injectable
 class ChatBloc extends Bloc<ChatEvent, ChatState> {
-  ChatBloc(this._chatRepository, this._settingsRepository, this._userRepository)
-    : super(
+  ChatBloc(
+    this._chatRepository,
+    this._settingsRepository,
+    this._userRepository,
+    this._widgetQuestionChatStore,
+  ) : super(
         LoadingChatState(
           user: _userRepository.getUser(),
           language: _settingsRepository.getLanguage(),
         ),
       ) {
     on<LoadingInitialChatStateEvent>(_onLoadingInitialChatState);
+
+    on<OpenWidgetQuestionChatEvent>(_onOpenWidgetQuestionChat);
 
     on<SendMessageEvent>(_onSendMessage);
 
@@ -55,6 +64,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
   final ChatRepository _chatRepository;
   final SettingsRepository _settingsRepository;
   final UserRepository _userRepository;
+  final WidgetQuestionChatStore _widgetQuestionChatStore;
 
   Future<String> _writeImageToStorage(Uint8List feedbackScreenshot) async {
     final Directory output = await getTemporaryDirectory();
@@ -73,6 +83,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     LoadingInitialChatStateEvent _,
     Emitter<ChatState> emit,
   ) {
+    _widgetQuestionChatStore.releaseClaim();
     final Language savedLanguage = _settingsRepository.getLanguage();
     emit(
       ChatInitial(
@@ -83,10 +94,10 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     );
   }
 
-  FutureOr<void> _onSendMessage(
+  Future<void> _onSendMessage(
     SendMessageEvent event,
     Emitter<ChatState> emit,
-  ) {
+  ) async {
     // Create a new list of messages by adding the new message to the
     // existing list.
     final List<Message> updatedMessages = List<Message>.from(state.messages)
@@ -101,6 +112,7 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
         user: _getUser(),
       ),
     );
+    await _widgetQuestionChatStore.consumeAnswer(updatedMessages);
     try {
       final User user = _getUser();
       _chatRepository
@@ -148,10 +160,10 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     }
   }
 
-  FutureOr<void> _onUpdateAiMessage(
+  Future<void> _onUpdateAiMessage(
     UpdateAiMessageEvent event,
     Emitter<ChatState> emit,
-  ) {
+  ) async {
     String pieceOfMessage = event.pieceOfMessage;
     String? modelName;
 
@@ -196,6 +208,8 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
         ),
       );
     }
+
+    await _widgetQuestionChatStore.saveClaimedConversation(state.messages);
   }
 
   FutureOr<void> _onChangeLanguage(
@@ -403,10 +417,11 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     );
   }
 
-  FutureOr<void> _onClearChatHistory(
+  Future<void> _onClearChatHistory(
     ClearChatHistoryEvent event,
     Emitter<ChatState> emit,
-  ) {
+  ) async {
+    await _widgetQuestionChatStore.removeClaimedConversation();
     emit(
       ChatInitial(
         language: _settingsRepository.getLanguage(),
@@ -414,5 +429,39 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
         user: _getUser(),
       ),
     );
+  }
+
+  Future<void> _onOpenWidgetQuestionChat(
+    OpenWidgetQuestionChatEvent event,
+    Emitter<ChatState> emit,
+  ) async {
+    final Language language = _settingsRepository.getLanguage();
+    final WidgetQuestionChatRecord? stored = _widgetQuestionChatStore.claim(
+      instanceId: event.instanceId,
+      questionId: event.questionId,
+    );
+    List<Message> messages;
+    if (stored != null && stored.messages.isNotEmpty) {
+      messages = List<Message>.of(stored.messages);
+    } else {
+      final LifeCoachQuestionCatalog catalog =
+          await LifeCoachQuestionCatalog.load();
+      final LifeCoachQuestion? question = catalog.byId(event.questionId);
+      if (question == null) {
+        debugPrint(
+          'Ignored widget link with unknown question ID: ${event.questionId}',
+        );
+        return;
+      }
+      messages = <Message>[
+        Message(
+          owner: MessageOwner.other,
+          text: StringBuffer(question.chatPrompt(language.isoLanguageCode)),
+        ),
+      ];
+      await _widgetQuestionChatStore.saveClaimedConversation(messages);
+    }
+
+    emit(ChatInitial(language: language, messages: messages, user: _getUser()));
   }
 }

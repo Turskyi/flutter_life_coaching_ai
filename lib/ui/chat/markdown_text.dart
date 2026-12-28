@@ -1,77 +1,36 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_translate/flutter_translate.dart';
+import 'package:lifecoach/res/constants.dart' as constants;
 import 'package:url_launcher/url_launcher.dart';
 
 class MarkdownText extends StatelessWidget {
-  const MarkdownText({required this.text, super.key});
+  const MarkdownText({required this.text, super.key, this.style});
 
   final String text;
+  final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
-    return SelectableText.rich(
-      TextSpan(
-        children: _parseMarkdown(
-          context: context,
-          text: text
-              // Replace escaped newlines with actual newlines.
-              .replaceAll(r'\n', '\n')
-              // Replace escaped quotes with actual quotes.
-              .replaceAll(r'\"', '"'),
-        ),
-        style: DefaultTextStyle.of(context).style,
-      ),
+    final String cleanedText = text
+        // Replace escaped newlines with actual newlines.
+        .replaceAll(r'\n', '\n')
+        // Replace escaped quotes with actual quotes.
+        .replaceAll(r'\"', '"');
+
+    return MarkdownBody(
+      data: cleanedText,
+      styleSheet: MarkdownStyleSheet.fromTheme(
+        Theme.of(context),
+      ).copyWith(p: style ?? DefaultTextStyle.of(context).style),
+      onTapLink: (String text, String? href, String title) {
+        if (href != null) {
+          _launchURL(context: context, url: href);
+        }
+      },
     );
-  }
-
-  List<TextSpan> _parseMarkdown({
-    required BuildContext context,
-    required String text,
-  }) {
-    final List<TextSpan> spans = <TextSpan>[];
-    final RegExp exp = RegExp(r'(\*\*.*?\*\*|\*.*?\*|\[.*?\]\(.*?\)|[^*]+)');
-    final Iterable<RegExpMatch> matches = exp.allMatches(text);
-
-    for (final RegExpMatch match in matches) {
-      if (match.groupCount == 0) continue;
-
-      final String matchText = match.group(0) ?? '';
-
-      if (matchText.startsWith('**') && matchText.endsWith('**')) {
-        spans.add(
-          TextSpan(
-            text: matchText.substring(2, matchText.length - 2),
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-        );
-      } else if (matchText.startsWith('*') && matchText.endsWith('*')) {
-        spans.add(
-          TextSpan(
-            text: matchText.substring(1, matchText.length - 1),
-            style: const TextStyle(fontStyle: FontStyle.italic),
-          ),
-        );
-      } else if (matchText.startsWith('[') && matchText.contains('](')) {
-        final int linkTextEnd = matchText.indexOf('](');
-        final String linkText = matchText.substring(1, linkTextEnd);
-        final String linkUrl = matchText.substring(
-          linkTextEnd + 2,
-          matchText.length - 1,
-        );
-        spans.add(
-          TextSpan(
-            text: linkText,
-            style: TextStyle(color: Theme.of(context).colorScheme.primary),
-            recognizer: TapGestureRecognizer()
-              ..onTap = () => _launchURL(context: context, url: linkUrl),
-          ),
-        );
-      } else {
-        spans.add(TextSpan(text: matchText));
-      }
-    }
-    return spans;
   }
 
   Future<void> _launchURL({
@@ -92,18 +51,23 @@ class MarkdownText extends StatelessWidget {
     }
   }
 
-  void _showErrorSnackBar({required BuildContext context, required Uri url}) {
-    ScaffoldMessenger.of(context).showSnackBar(
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> _showErrorSnackBar({
+    required BuildContext context,
+    required Uri url,
+  }) {
+    return ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: RichText(
           text: TextSpan(
-            text: 'Could not launch ${url.path}. ',
-            style: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+            text: translate(
+              'privacy.error_launch',
+              args: <String, Object?>{constants.urlParameter: url.path},
+            ),
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.onInverseSurface,
+            ),
             children: <InlineSpan>[
-              const TextSpan(
-                text:
-                    'You can copy this link and paste it into your browser:\n',
-              ),
+              TextSpan(text: translate('privacy.error_copy_instruction')),
               TextSpan(
                 text: url.toString(),
                 style: TextStyle(
@@ -112,16 +76,18 @@ class MarkdownText extends StatelessWidget {
                   decoration: TextDecoration.underline,
                 ),
                 recognizer: TapGestureRecognizer()
-                  ..onTap = () =>
-                      Clipboard.setData(ClipboardData(text: url.toString())),
+                  ..onTap = () {
+                    Clipboard.setData(ClipboardData(text: url.toString()));
+                  },
               ),
             ],
           ),
         ),
         action: SnackBarAction(
-          label: 'Copy',
-          onPressed: () =>
-              Clipboard.setData(ClipboardData(text: url.toString())),
+          label: translate('privacy.copy_label'),
+          onPressed: () {
+            Clipboard.setData(ClipboardData(text: url.toString()));
+          },
         ),
         // Extended duration for readability.
         duration: const Duration(seconds: 10),

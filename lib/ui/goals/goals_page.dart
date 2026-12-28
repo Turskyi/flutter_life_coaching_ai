@@ -2,7 +2,6 @@ import 'package:feedback/feedback.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_translate/flutter_translate.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get_it/get_it.dart';
 import 'package:lifecoach/application_services/blocs/authentication/bloc/authentication_bloc.dart';
 import 'package:lifecoach/application_services/blocs/goals/goals_bloc.dart';
@@ -71,27 +70,58 @@ class _GoalsPageState extends State<GoalsPage> {
               ),
             );
           } else if (state.goals.isEmpty) {
-            return Center(child: Text(translate('goals.no_goals')));
+            return RefreshIndicator(
+              onRefresh: () async {
+                final GoalsBloc goalsBloc = context.read<GoalsBloc>();
+                goalsBloc.add(const LoadGoals());
+                await goalsBloc.stream.firstWhere(
+                  (GoalsState state) =>
+                      state is GoalsLoaded || state is GoalsError,
+                );
+              },
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: <Widget>[
+                  SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.7,
+                    child: Center(child: Text(translate('goals.no_goals'))),
+                  ),
+                ],
+              ),
+            );
           } else {
             final List<Goal> allGoals = state.goals;
             const double axisSpacing = 16.0;
-            return GridView.builder(
-              padding: const EdgeInsets.all(16.0),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: MediaQuery.of(context).size.width > 600 ? 3 : 2,
-                crossAxisSpacing: axisSpacing,
-                mainAxisSpacing: axisSpacing,
-              ),
-              itemCount: state is CreatingGoal
-                  ? allGoals.length + 1
-                  : allGoals.length,
-              itemBuilder: (_, int index) {
-                if (state is CreatingGoal && index == allGoals.length) {
-                  return const ShimmerGoal();
-                }
-                final Goal goal = allGoals[index];
-                return GoalWidget(goal: goal);
+            return RefreshIndicator(
+              onRefresh: () async {
+                final GoalsBloc goalsBloc = context.read<GoalsBloc>();
+                goalsBloc.add(const LoadGoals());
+                await goalsBloc.stream.firstWhere(
+                  (GoalsState state) =>
+                      state is GoalsLoaded || state is GoalsError,
+                );
               },
+              child: GridView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(16.0),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: MediaQuery.of(context).size.width > 600
+                      ? 3
+                      : 2,
+                  crossAxisSpacing: axisSpacing,
+                  mainAxisSpacing: axisSpacing,
+                ),
+                itemCount: state is CreatingGoal
+                    ? allGoals.length + 1
+                    : allGoals.length,
+                itemBuilder: (_, int index) {
+                  if (state is CreatingGoal && index == allGoals.length) {
+                    return const ShimmerGoal();
+                  }
+                  final Goal goal = allGoals[index];
+                  return GoalWidget(goal: goal);
+                },
+              ),
             );
           }
         },
@@ -123,13 +153,9 @@ class _GoalsPageState extends State<GoalsPage> {
       );
     } else if (state is GoalDeleted) {
       final String message = state.message;
-      Fluttertoast.showToast(
-        msg: message,
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.BOTTOM,
-        timeInSecForIosWeb: 1,
-        fontSize: 16.0,
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message)));
     } else if (state is FeedbackState) {
       _showFeedbackUi();
     } else if (state is FeedbackSent) {

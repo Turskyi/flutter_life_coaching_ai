@@ -103,4 +103,10 @@ abstract class RetrofitClient implements RestClient {
   @override
   @DELETE('delete-user')
   Future<DeleteAccountResponse> deleteAccount(@Query('userId') String userId);
+
+  @GET('https://clerk.${constants.kDomain}/v1/client?_clerk_js_version=5.20.0')
+  Future<SignInResponse> getClientSession(
+    @Header('Authorization') String bearerToken,
+    @Header('Cookie') String cookie,
+  );
 }

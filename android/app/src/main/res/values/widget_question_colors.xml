@@ -1,0 +1,12 @@
+<resources>
+    <color name="widget_question_gradient_start">#0F766E</color>
+    <color name="widget_question_gradient_middle">#2563EB</color>
+    <color name="widget_question_gradient_end">#7C3AED</color>
+    <color name="widget_question_text">#FFFFFFFF</color>
+    <color name="widget_question_header">#D9FFFFFF</color>
+    <color name="widget_question_context">#E0FFFFFF</color>
+    <color name="widget_question_hint">#C7FFFFFF</color>
+    <color name="widget_question_accent">#FFFFFFFF</color>
+    <color name="widget_question_refresh_circle">#2EFFFFFF</color>
+    <color name="widget_question_watermark">#1AFFFFFF</color>
+</resources>

@@ -45,6 +45,8 @@ import 'package:lifecoach/domain_services/goals_repository.dart' as _i109;
 import 'package:lifecoach/domain_services/settings_repository.dart' as _i912;
 import 'package:lifecoach/infrastructure/data_sources/local/local_data_source.dart'
     as _i107;
+import 'package:lifecoach/infrastructure/data_sources/local/widget_question_chat_store.dart'
+    as _i1016;
 import 'package:lifecoach/infrastructure/data_sources/remote/resend/feedback_email_remote_data_source.dart'
     as _i898;
 import 'package:lifecoach/infrastructure/data_sources/remote/rest/interceptors/logging_interceptor.dart'
@@ -52,6 +54,8 @@ import 'package:lifecoach/infrastructure/data_sources/remote/rest/interceptors/l
 import 'package:lifecoach/infrastructure/data_sources/remote/rest/retrofit_client/retrofit_client.dart'
     as _i1050;
 import 'package:lifecoach/infrastructure/services/theme_service.dart' as _i323;
+import 'package:lifecoach/infrastructure/services/widget_question_service.dart'
+    as _i992;
 import 'package:models/models.dart' as _i669;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 import 'package:user_repository/user_repository.dart' as _i164;
@@ -79,14 +83,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i898.FeedbackEmailRemoteDataSource>(
       () => const _i898.FeedbackEmailRemoteDataSource(),
     );
+    gh.lazySingleton<_i992.WidgetQuestionService>(
+      () => const _i992.WidgetQuestionService(),
+    );
     gh.factory<_i912.SettingsRepository>(
-      () => _i767.SettingsRepositoryImpl(gh<_i460.SharedPreferences>()),
+      () => _i767.SettingsRepositoryImpl(
+        gh<_i460.SharedPreferences>(),
+        gh<_i992.WidgetQuestionService>(),
+      ),
     );
     gh.factory<_i550.AiConsentRepository>(
       () => _i865.AiConsentRepositoryImpl(gh<_i460.SharedPreferences>()),
     );
     gh.factory<_i107.LocalDataSource>(
       () => _i107.LocalDataSource(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i1016.WidgetQuestionChatStore>(
+      () => _i1016.WidgetQuestionChatStore(gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i164.UserRepository>(
       () =>
@@ -134,18 +147,19 @@ extension GetItInjectableX on _i174.GetIt {
         authenticationRepository: gh<_i223.AuthenticationRepository>(),
       ),
     );
-    gh.factory<_i989.GoalsBloc>(
-      () => _i989.GoalsBloc(
-        gh<_i109.GoalsRepository>(),
-        gh<_i73.AuthenticationBloc>(),
-        gh<_i898.FeedbackEmailRemoteDataSource>(),
-      ),
-    );
     gh.factory<_i489.ChatBloc>(
       () => _i489.ChatBloc(
         gh<_i737.ChatRepository>(),
         gh<_i912.SettingsRepository>(),
         gh<_i164.UserRepository>(),
+        gh<_i1016.WidgetQuestionChatStore>(),
+      ),
+    );
+    gh.factory<_i989.GoalsBloc>(
+      () => _i989.GoalsBloc(
+        gh<_i109.GoalsRepository>(),
+        gh<_i73.AuthenticationBloc>(),
+        gh<_i898.FeedbackEmailRemoteDataSource>(),
       ),
     );
     return this;

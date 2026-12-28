@@ -70,7 +70,6 @@ class SignUpForm extends StatelessWidget {
   void _signUpStateListener(BuildContext context, SignUpState state) {
     if (state.status.isFailure || state is SignUpErrorState) {
       Widget contentWidget;
-      const String officialWebsiteUrl = constants.website;
       if (kIsWeb) {
         contentWidget = SelectableText.rich(
           TextSpan(
@@ -79,22 +78,24 @@ class SignUpForm extends StatelessWidget {
               TextSpan(
                 text: translate('sign_up.not_available_web'),
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.onBackground,
+                  color: Theme.of(context).colorScheme.onInverseSurface,
                 ),
               ),
               TextSpan(
-                text: officialWebsiteUrl,
+                text: constants.website,
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.onPrimary,
+                  color: Theme.of(context).colorScheme.primary,
                   decoration: TextDecoration.underline,
                 ),
                 recognizer: TapGestureRecognizer()
                   ..onTap = () async {
-                    final Uri url = Uri.parse(officialWebsiteUrl);
-                    if (await canLaunchUrl(url)) {
-                      await launchUrl(url, webOnlyWindowName: '_blank');
+                    if (await canLaunchUrl(constants.kOfficialWebsiteUri)) {
+                      await launchUrl(
+                        constants.kOfficialWebsiteUri,
+                        webOnlyWindowName: '_blank',
+                      );
                     } else {
-                      debugPrint('Could not launch $officialWebsiteUrl');
+                      debugPrint('Could not launch ${constants.website}');
                     }
                   },
               ),

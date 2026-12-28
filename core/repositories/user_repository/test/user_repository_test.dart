@@ -12,20 +12,23 @@ void main() {
       preferences = await SharedPreferences.getInstance();
     });
 
-    test('returns user id from storage when present', () async {
+    test('returns user id and email from storage when present', () async {
       await preferences.setString(StorageKeys.userId.key, 'user-123');
+      await preferences.setString(StorageKeys.email.key, 'user@example.com');
 
       final UserRepository userRepository = UserRepository(preferences);
       final User user = userRepository.getUser();
 
       expect(user.id, 'user-123');
+      expect(user.email, 'user@example.com');
     });
 
-    test('returns empty user id when storage has no value', () {
+    test('returns empty user id and email when storage has no value', () {
       final UserRepository userRepository = UserRepository(preferences);
       final User user = userRepository.getUser();
 
       expect(user.id, isEmpty);
+      expect(user.email, isEmpty);
     });
   });
 }

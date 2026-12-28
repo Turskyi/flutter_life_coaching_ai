@@ -5,7 +5,7 @@ import 'message_request.dart';
 
 part 'chat_request.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class ChatRequest {
   const ChatRequest({required this.messages, this.userId = ''});
 
