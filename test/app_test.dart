@@ -13,9 +13,11 @@ import 'package:lifecoach/domain_services/chat_repository.dart';
 import 'package:lifecoach/domain_services/goals_repository.dart';
 import 'package:lifecoach/domain_services/settings_repository.dart';
 import 'package:lifecoach/infrastructure/data_sources/local/local_data_source.dart';
+import 'package:lifecoach/infrastructure/data_sources/local/widget_question_chat_store.dart';
 import 'package:lifecoach/infrastructure/data_sources/remote/resend/feedback_email_remote_data_source.dart';
 import 'package:lifecoach/infrastructure/data_sources/remote/rest/retrofit_client/retrofit_client.dart';
 import 'package:lifecoach/infrastructure/services/theme_service.dart';
+import 'package:lifecoach/infrastructure/services/widget_question_service.dart';
 import 'package:lifecoach/router/router.dart' as router;
 import 'package:lifecoach/ui/app/app.dart';
 import 'package:mocktail/mocktail.dart';
@@ -59,6 +61,7 @@ void main() {
 
     final SettingsRepository settingsRepository = SettingsRepositoryImpl(
       preferences,
+      const WidgetQuestionService(),
     );
 
     final ChatRepository chatRepository = ChatRepositoryImpl(
@@ -89,6 +92,7 @@ void main() {
       chatRepository,
       settingsRepository,
       userRepository,
+      WidgetQuestionChatStore(preferences),
     );
 
     final Map<String, WidgetBuilder> routeMap = router.buildAppRoutes(

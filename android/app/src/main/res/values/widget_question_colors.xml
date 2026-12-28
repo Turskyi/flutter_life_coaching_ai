@@ -1,0 +1,6 @@
+<resources>
+    <color name="widget_question_background">#F5F2F8</color>
+    <color name="widget_question_text">#241D2F</color>
+    <color name="widget_question_secondary">#6C6477</color>
+    <color name="widget_question_accent">#62438B</color>
+</resources>

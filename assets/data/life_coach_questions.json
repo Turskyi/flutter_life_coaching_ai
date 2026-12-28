@@ -1,0 +1,454 @@
+[
+  {
+    "id": "q01",
+    "category": "beliefs",
+    "en": "What belief or fear is holding you back from what you want?",
+    "uk": "Яке переконання або страх утримує вас від того, чого ви хочете?"
+  },
+  {
+    "id": "q02",
+    "category": "beliefs",
+    "en": "What becomes possible when, instead of \"this is impossible\", you ask: \"How can I do this?\"",
+    "uk": "Що стає можливим, коли замість \"це неможливо\" ви запитуєте: \"Як мені це зробити?\""
+  },
+  {
+    "id": "q03",
+    "category": "beliefs",
+    "en": "What would you do if you had a million dollars?",
+    "uk": "Що б ви зробили, якби у вас був мільйон доларів?"
+  },
+  {
+    "id": "q04",
+    "category": "beliefs",
+    "en": "What kind of person would you become if money were no limitation?",
+    "uk": "Якою людиною ви стали б, якби гроші не були обмеженням?"
+  },
+  {
+    "id": "q05",
+    "category": "calling",
+    "en": "What can I give to others?",
+    "uk": "Що я можу дати іншим?"
+  },
+  {
+    "id": "q06",
+    "category": "calling",
+    "en": "What would you do if you did not have to think about money?",
+    "uk": "Чим би ви займалися, якби не треба було думати про гроші?"
+  },
+  {
+    "id": "q07",
+    "category": "calling",
+    "en": "What do you truly want to do?",
+    "uk": "Чим ви справді хочете займатися?"
+  },
+  {
+    "id": "q08",
+    "category": "calling",
+    "en": "What do you enjoy doing most in life?",
+    "uk": "Що найбільше в житті вам подобається робити?"
+  },
+  {
+    "id": "q09",
+    "category": "goals",
+    "en": "What are your goals?",
+    "uk": "Які ваші цілі?"
+  },
+  {
+    "id": "q10",
+    "category": "goals",
+    "en": "Who do you want to become?",
+    "uk": "Ким ви хочете стати?"
+  },
+  {
+    "id": "q11",
+    "category": "goals",
+    "en": "What do you want to do for yourself and your family?",
+    "uk": "Що ви хочете зробити для себе і своєї сім'ї?"
+  },
+  {
+    "id": "q12",
+    "category": "goals",
+    "en": "What contribution do you want to make to society?",
+    "uk": "Який внесок у суспільство ви хочете зробити?"
+  },
+  {
+    "id": "q13",
+    "category": "goals",
+    "en": "What are your professional goals?",
+    "uk": "Які ваші професійні цілі?"
+  },
+  {
+    "id": "q14",
+    "category": "goals",
+    "en": "Which abilities do you want to develop in yourself?",
+    "uk": "Які здібності ви хочете розвинути в собі?"
+  },
+  {
+    "id": "q15",
+    "category": "goals",
+    "en": "What are your financial goals?",
+    "uk": "Які ваші фінансові цілі?"
+  },
+  {
+    "id": "q16",
+    "category": "goals",
+    "en": "Will what you are doing right now help you achieve your goal?",
+    "uk": "Чи допоможе те, чим ви зараз займаєтеся, досягти вашої мети?"
+  },
+  {
+    "id": "q17",
+    "category": "goals",
+    "en": "If you could achieve only one goal in 24 hours, which one would have the greatest positive effect on your life?",
+    "uk": "Якби ви могли досягти лише однієї мети за 24 години, яка мала б найбільший позитивний ефект на ваше життя?"
+  },
+  {
+    "id": "q18",
+    "category": "time",
+    "en": "Are you using your time right now to its greatest benefit?",
+    "uk": "Чи витрачаєте ви зараз свій час з максимальною користю?"
+  },
+  {
+    "id": "q19",
+    "category": "time",
+    "en": "What matters more to you: winning today or making your dreams come true in ten years?",
+    "uk": "Що для вас важливіше: виграти сьогодні чи втілити ваші мрії через десять років?"
+  },
+  {
+    "id": "q20",
+    "category": "success",
+    "en": "What lesson can you take from a recent failure?",
+    "uk": "Який урок ви можете винести з недавньої невдачі?"
+  },
+  {
+    "id": "q21",
+    "category": "success",
+    "en": "What benefit or opportunity is hidden inside your current problem?",
+    "uk": "Яку користь або можливість приховує ваша нинішня проблема?"
+  },
+  {
+    "id": "q22",
+    "category": "coaching",
+    "en": "What else could you do in the situation that matters most to you right now?",
+    "uk": "Що ще ви могли б зробити у ситуації, яка зараз для вас найважливіша?"
+  },
+  {
+    "id": "q23",
+    "category": "coaching",
+    "en": "If you knew the answer, what would you say?",
+    "uk": "Якби ви знали відповідь, що б ви сказали?"
+  },
+  {
+    "id": "q24",
+    "category": "coaching",
+    "en": "What could the consequences of your decision be for you and for others?",
+    "uk": "Які можуть бути наслідки вашого рішення для вас та інших?"
+  },
+  {
+    "id": "q25",
+    "category": "coaching",
+    "en": "What criteria do you use when making important decisions?",
+    "uk": "Якими критеріями ви користуєтеся, коли ухвалюєте важливі рішення?"
+  },
+  {
+    "id": "q26",
+    "category": "coaching",
+    "en": "What is the hardest part of this for you right now?",
+    "uk": "Що зараз є для вас найважчим?"
+  },
+  {
+    "id": "q27",
+    "category": "coaching",
+    "en": "What would you advise a person who found themselves in your situation?",
+    "uk": "Що б ви порадили людині, яка опинилася у вашій ситуації?"
+  },
+  {
+    "id": "q28",
+    "category": "coaching",
+    "en": "In what ways could you achieve what you want?",
+    "uk": "Якими способами ви могли б досягти бажаного?"
+  },
+  {
+    "id": "q29",
+    "category": "coaching",
+    "en": "What is one first step you could try to take?",
+    "uk": "Який один перший крок ви могли б спробувати зробити?"
+  },
+  {
+    "id": "q30",
+    "category": "coaching",
+    "en": "What obstacles might stand in your way?",
+    "uk": "Які можливі перешкоди на вашому шляху?"
+  },
+  {
+    "id": "q31",
+    "category": "coaching",
+    "en": "What support do you need?",
+    "uk": "Яка підтримка вам потрібна?"
+  },
+  {
+    "id": "q32",
+    "category": "coaching",
+    "en": "How will you know that you have achieved it?",
+    "uk": "Як ви зрозумієте, що досягли цього?"
+  },
+  {
+    "id": "q33",
+    "category": "coaching",
+    "en": "What does a successful resolution of your situation look like?",
+    "uk": "Як виглядає успішне розв'язання вашої ситуації?"
+  },
+  {
+    "id": "q34",
+    "category": "coaching",
+    "en": "Why is this so important to you?",
+    "uk": "Чому це так важливо для вас?"
+  },
+  {
+    "id": "q35",
+    "category": "coaching",
+    "en": "What will the consequences be if you change nothing?",
+    "uk": "Які будуть наслідки, якщо нічого не змінювати?"
+  },
+  {
+    "id": "q36",
+    "category": "coaching",
+    "en": "What explanations have you used to justify your inaction?",
+    "uk": "Які пояснення ви використовували, щоб виправдати свою бездіяльність?"
+  },
+  {
+    "id": "q37",
+    "category": "coaching",
+    "en": "When exactly will you take the next step?",
+    "uk": "Коли саме ви зробите наступний крок?"
+  },
+  {
+    "id": "q38",
+    "category": "coaching",
+    "en": "What form of accountability could you create for yourself?",
+    "uk": "Яку форму підзвітності ви могли б створити для себе?"
+  },
+  {
+    "id": "q39",
+    "category": "environment",
+    "en": "How does your environment influence your life?",
+    "uk": "Як оточення впливає на ваше життя?"
+  },
+  {
+    "id": "q40",
+    "category": "environment",
+    "en": "What and who do you surround yourself with, and does it help you move forward?",
+    "uk": "Чим і ким ви себе оточуєте, і чи допомагає це вам рухатися вперед?"
+  },
+  {
+    "id": "q41",
+    "category": "environment",
+    "en": "Who could become your helper on the way to your goal?",
+    "uk": "Хто міг би стати вашим помічником на шляху до мети?"
+  },
+  {
+    "id": "q42",
+    "category": "action",
+    "en": "What is stopping you?",
+    "uk": "Що зупиняє саме вас?"
+  },
+  {
+    "id": "q43",
+    "category": "reflection",
+    "en": "What did you learn last week?",
+    "uk": "Що ви вивчили минулого тижня?",
+    "context": {
+      "en": "If this is hard to answer, it is time for change. Whatever your age, you should learn something new every week.",
+      "uk": "Якщо на це важко відповісти, настав час для змін. Ваш вік не має значення, ви повинні дізнаватися щось нове щотижня."
+    }
+  },
+  {
+    "id": "q44",
+    "category": "reflection",
+    "en": "What was your biggest achievement last week?",
+    "uk": "Яке ваше найбільше досягнення за минулий тиждень?",
+    "context": {
+      "en": "Reflecting on your achievements builds confidence and satisfaction, and helps you track your progress.",
+      "uk": "Роздуми над досягненнями дають відчуття впевненості та задоволеності і допомагають відстежити прогрес."
+    }
+  },
+  {
+    "id": "q45",
+    "category": "reflection",
+    "en": "What moment last week was unforgettable, and why?",
+    "uk": "Який момент минулого тижня був незабутнім і чому?",
+    "context": {
+      "en": "This helps you discover new interests, goals and preferences, and add variety to how you spend your time.",
+      "uk": "Так ви зможете відкрити для себе нові захоплення, цілі та уподобання і урізноманітнити проведення часу."
+    }
+  },
+  {
+    "id": "q46",
+    "category": "reflection",
+    "en": "What is the number one goal you must achieve this week?",
+    "uk": "Яка мета №1, яку ви маєте досягти цього тижня?",
+    "context": {
+      "en": "Everything else is secondary and should be treated that way, without forgetting the secondary tasks.",
+      "uk": "Все інше другорядне, і ставитися до нього треба саме так, не забуваючи про вторинні завдання."
+    }
+  },
+  {
+    "id": "q47",
+    "category": "reflection",
+    "en": "What can you do right now to make next week less stressful?",
+    "uk": "Що ви можете зробити прямо зараз, щоб наступний тиждень був менш напруженим?",
+    "context": {
+      "en": "Put reminders in your calendar: groceries, laundry, fuel for the car. Organize yourself in advance.",
+      "uk": "Позначте нагадування у календарі: сходити за продуктами, зайнятися пранням, заправити автомобіль. Організуйте себе заздалегідь."
+    }
+  },
+  {
+    "id": "q48",
+    "category": "reflection",
+    "en": "What did you struggle with in the past that could affect next week?",
+    "uk": "Що з того, з чим ви боролися в минулому, може торкнутися наступного тижня?",
+    "context": {
+      "en": "Learn from that struggle and prepare yourself better for similar situations.",
+      "uk": "Візьміть досвід із цієї боротьби і краще підготуйте себе до подібних ситуацій."
+    }
+  },
+  {
+    "id": "q49",
+    "category": "reflection",
+    "en": "What did you waste time on last week?",
+    "uk": "На що ви витратили час даремно минулого тижня?",
+    "context": {
+      "en": "Try to avoid it in the future and limit what distracts you.",
+      "uk": "Намагайтеся уникати цього в майбутньому і обмежте те, що вас відволікає."
+    }
+  },
+  {
+    "id": "q50",
+    "category": "reflection",
+    "en": "Are you carrying any extra baggage into next week?",
+    "uk": "Чи несете ви з собою на наступний тиждень якийсь зайвий багаж?",
+    "context": {
+      "en": "Physical or psychological clutter has to go. Remove the excess and clarity will follow.",
+      "uk": "Чи то фізичний безлад чи психологічний, його треба ліквідувати. Усуньте зайве, і з'явиться ясність."
+    }
+  },
+  {
+    "id": "q51",
+    "category": "reflection",
+    "en": "What have you been avoiding that needs to be done?",
+    "uk": "Що з того, що ви уникаєте, потрібно зробити?",
+    "context": {
+      "en": "List each task with the time it will take, and start Monday morning with the tasks of two minutes or less.",
+      "uk": "Складіть список, де навпроти кожного завдання вказано час на нього, і почніть ранок понеділка із завдань на дві хвилини і менше."
+    }
+  },
+  {
+    "id": "q52",
+    "category": "reflection",
+    "en": "What opportunities are lying right on the surface?",
+    "uk": "Які можливості лежать на поверхні?",
+    "context": {
+      "en": "If they are still available and you want them, make a plan to take them next week.",
+      "uk": "Якщо вони ще доступні і ви хочете їх отримати, складіть план, як зробити це наступного тижня."
+    }
+  },
+  {
+    "id": "q53",
+    "category": "reflection",
+    "en": "Is there someone you want to talk to?",
+    "uk": "Чи є хтось, з ким ви хочете поговорити?",
+    "context": {
+      "en": "Regular communication can resolve a conflict before it peaks. Keep up your relationships.",
+      "uk": "Регулярне спілкування може вирішити конфлікт, перш ніж він досягне кульмінації. Підтримуйте стосунки з людьми навколо."
+    }
+  },
+  {
+    "id": "q54",
+    "category": "reflection",
+    "en": "Is there someone you should say thank you to?",
+    "uk": "Чи є хтось, кому ви повинні сказати \"дякую\"?",
+    "context": {
+      "en": "Take time every week to thank the people who helped you. Your gesture will not go unnoticed.",
+      "uk": "Щотижня приділяйте час, щоб віддячити людям, які вам допомогли. Ваш жест не залишиться непоміченим."
+    }
+  },
+  {
+    "id": "q55",
+    "category": "reflection",
+    "en": "Is there someone you want to help?",
+    "uk": "Чи є хтось, кому ви хочете допомогти?",
+    "context": {
+      "en": "The surest way to get what you want is to help others get what they want. People remember kindness.",
+      "uk": "Найвірніший спосіб отримати те, що ви хочете, це допомогти іншим отримати те, що хочуть вони. Люди пам'ятають добро."
+    }
+  },
+  {
+    "id": "q56",
+    "category": "reflection",
+    "en": "What are your top three goals for the next three years?",
+    "uk": "Якими є ваші головні три цілі на найближчі три роки?",
+    "context": {
+      "en": "You will never succeed in life if you do not set yourself a real goal.",
+      "uk": "Ви ніколи не досягнете успіху в житті, якщо не встановите для себе реальної мети."
+    }
+  },
+  {
+    "id": "q57",
+    "category": "reflection",
+    "en": "Which of your recent actions moved you closer to your goal?",
+    "uk": "Яка з ваших недавніх дій просунула вас ближче до вашої мети?",
+    "context": {
+      "en": "If you cannot remember one, it is time to change something.",
+      "uk": "Якщо ви не можете згадати таку дію, настав час щось змінювати."
+    }
+  },
+  {
+    "id": "q58",
+    "category": "reflection",
+    "en": "What is your next step toward your goal?",
+    "uk": "Яким є ваш наступний крок для досягнення мети?",
+    "context": {
+      "en": "Knowing each step is the key to completing the whole.",
+      "uk": "Знання кожного кроку є ключем до виконання цілого."
+    }
+  },
+  {
+    "id": "q59",
+    "category": "reflection",
+    "en": "What are you looking forward to next week?",
+    "uk": "Чого ви з нетерпінням чекаєте наступного тижня?",
+    "context": {
+      "en": "The answer can motivate you. If you cannot answer, plan something to look forward to.",
+      "uk": "Відповідь може стати вашою мотивацією. Якщо відповісти не можете, намітьте собі те, чого чекатимете."
+    }
+  },
+  {
+    "id": "q60",
+    "category": "reflection",
+    "en": "What are your fears?",
+    "uk": "Які ваші страхи?",
+    "context": {
+      "en": "Face your fears consciously every week and work gradually on eliminating them.",
+      "uk": "Свідомо звертайтеся до своїх страхів щотижня і поступово працюйте над їх ліквідацією."
+    }
+  },
+  {
+    "id": "q61",
+    "category": "reflection",
+    "en": "What are you most grateful for?",
+    "uk": "За що ви найбільше вдячні?",
+    "context": {
+      "en": "This is a good way to keep things in perspective and lose sight of nothing.",
+      "uk": "Це хороший спосіб дивитися на речі в перспективі і нічого не втрачати з уваги."
+    }
+  },
+  {
+    "id": "q62",
+    "category": "reflection",
+    "en": "If next week were the last of your life, how would you spend it?",
+    "uk": "Якби наступний тиждень був останнім у вашому житті, як би ви його провели?",
+    "context": {
+      "en": "Life is short. Spend more time with the people close to you.",
+      "uk": "Життя коротке. Проводьте більше часу з близькими."
+    }
+  }
+]

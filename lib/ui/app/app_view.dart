@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
 import 'package:authentication_repository/authentication_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,6 +15,7 @@ import 'package:lifecoach/infrastructure/services/theme_service.dart';
 import 'package:lifecoach/res/app_theme.dart';
 import 'package:lifecoach/res/constants.dart' as constants;
 import 'package:lifecoach/router/app_route.dart';
+import 'package:lifecoach/router/widget_question_chat_route_arguments.dart';
 import 'package:lifecoach/ui/goals/goals_page.dart';
 import 'package:lifecoach/ui/home/home_page.dart';
 import 'package:lifecoach/ui/sign_in/reset_password_page.dart';
@@ -52,8 +56,82 @@ class AppView extends StatefulWidget {
 
 class _AppViewState extends State<AppView> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+  final AppLinks _appLinks = AppLinks();
+  StreamSubscription<Uri>? _uriSubscription;
+  String? _lastWidgetQuestionLink;
+  DateTime? _lastWidgetQuestionLinkTime;
 
   NavigatorState? get _navigator => _navigatorKey.currentState;
+
+  @override
+  void initState() {
+    super.initState();
+    _uriSubscription = _appLinks.uriLinkStream.listen(
+      _handleIncomingUri,
+      onError: (Object error, StackTrace stackTrace) {
+        debugPrint(
+          'Life Coach widget link stream failed: $error\\n$stackTrace',
+        );
+      },
+    );
+    unawaited(
+      _appLinks
+          .getInitialLink()
+          .then((Uri? uri) {
+            if (uri != null) _handleIncomingUri(uri);
+          })
+          .catchError((Object error, StackTrace stackTrace) {
+            debugPrint(
+              'Could not read initial widget link: $error\\n$stackTrace',
+            );
+          }),
+    );
+  }
+
+  void _handleIncomingUri(Uri uri) {
+    if (uri.scheme != 'lifecoaching' ||
+        uri.host != 'chat' ||
+        uri.path != '/question') {
+      return;
+    }
+    final String? questionId = uri.queryParameters['questionId'];
+    final String? instanceId = uri.queryParameters['instanceId'];
+    if (questionId == null ||
+        questionId.isEmpty ||
+        instanceId == null ||
+        instanceId.isEmpty) {
+      debugPrint('Ignored Life Coach widget link with missing IDs: $uri');
+      return;
+    }
+
+    final String linkKey = '$questionId:$instanceId';
+    final DateTime now = DateTime.now();
+    if (_lastWidgetQuestionLink == linkKey &&
+        _lastWidgetQuestionLinkTime != null &&
+        now.difference(_lastWidgetQuestionLinkTime!) <
+            const Duration(seconds: 2)) {
+      return;
+    }
+    _lastWidgetQuestionLink = linkKey;
+    _lastWidgetQuestionLinkTime = now;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _navigator?.pushNamed(
+        AppRoute.chat.path,
+        arguments: WidgetQuestionChatRouteArguments(
+          questionId: questionId,
+          instanceId: instanceId,
+        ),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _uriSubscription?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -155,7 +233,9 @@ class _AppViewState extends State<AppView> {
           );
         }
       case UnauthenticatedStatus():
-        widget.chatBloc.add(const ClearChatHistoryEvent());
+        if (currentRouteName != AppRoute.chat.path) {
+          widget.chatBloc.add(const ClearChatHistoryEvent());
+        }
         final List<String> publicRoutes = <String>[
           AppRoute.home.path,
           AppRoute.about.path,
@@ -163,6 +243,7 @@ class _AppViewState extends State<AppView> {
           AppRoute.privacyPolity.path,
           AppRoute.signIn.path,
           AppRoute.signUp.path,
+          AppRoute.chat.path,
           AppRoute.resetPassword.path,
           AppRoute.instruction.path,
         ];

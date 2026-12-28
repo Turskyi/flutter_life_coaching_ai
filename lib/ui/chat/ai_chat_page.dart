@@ -14,7 +14,9 @@ import 'package:models/models.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AiChatPage extends StatefulWidget {
-  const AiChatPage({super.key});
+  const AiChatPage({super.key, this.autofocusInput = false});
+
+  final bool autofocusInput;
 
   @override
   State<AiChatPage> createState() => _AiChatPageState();
@@ -220,10 +222,13 @@ class _AiChatPageState extends State<AiChatPage> {
                         icon: const Icon(Icons.delete),
                         onPressed: state.messages.isEmpty
                             ? null
-                            : () => setState(state.messages.clear),
+                            : () => context.read<ChatBloc>().add(
+                                const ClearChatHistoryEvent(),
+                              ),
                       ),
                       Expanded(
                         child: TextField(
+                          autofocus: widget.autofocusInput,
                           controller: _textEditingController,
                           decoration: InputDecoration(
                             hintText: _randomPlaceholder,

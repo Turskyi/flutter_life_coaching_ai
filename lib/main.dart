@@ -12,6 +12,7 @@ import 'package:lifecoach/di/injector.dart';
 import 'package:lifecoach/domain_services/settings_repository.dart';
 import 'package:lifecoach/infrastructure/data_sources/local/local_data_source.dart';
 import 'package:lifecoach/infrastructure/services/theme_service.dart';
+import 'package:lifecoach/infrastructure/services/widget_question_service.dart';
 import 'package:lifecoach/localization/localization_delelegate_getter.dart'
     as localization;
 import 'package:lifecoach/router/router.dart' as router;
@@ -70,7 +71,12 @@ Future<void> main() async {
       InitializeAppLanguageUseCase(localDataSource, localizationDelegate);
 
   // Resolve and apply initial app language using the dedicated use case.
-  await initializeAppLanguageUseCase.call(fallback: language);
+  final Language resolvedLanguage = await initializeAppLanguageUseCase.call(
+    fallback: language,
+  );
+  final WidgetQuestionService widgetQuestionService = dependencies
+      .get<WidgetQuestionService>();
+  await widgetQuestionService.syncLanguage(resolvedLanguage.isoLanguageCode);
 
   final AuthenticationRepository authenticationRepository = dependencies
       .get<AuthenticationRepository>();

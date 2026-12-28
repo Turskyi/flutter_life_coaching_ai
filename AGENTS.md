@@ -45,6 +45,10 @@ can be productive in this repo.
   `chatBloc..add(const LoadingInitialChatStateEvent())` in
   `lib/router/router.dart`. When adding routes that need blocs follow the same
   pattern.
+- BLoC state ownership: Keep UI-visible state in emitted immutable
+  `ChatState` values and persisted or shared state in its owning repository or
+  store. Avoid mutable BLoC fields that mirror either; keep temporary values
+  local to event handlers.
 - Localization bootstrap: `flutter_translate` delegate is created in startup (
   not registered in GetIt). See `lib/main.dart` and
   `lib/localization/localization_delelegate_getter.dart`.
@@ -52,9 +56,23 @@ can be productive in this repo.
   `@lazySingleton`) uses `SharedPreferences` and exposes a
   `ValueNotifier<ThemeMode>` (see
   `lib/infrastructure/services/theme_service.dart`).
-- File organization: Prefer one class per file. Common sense exceptions allowed
-  for related small classes like BLoC states/events or the `State` of a
-  `StatefulWidget`.
+- File organization: Prefer one class per file, including data and record
+  classes. Group multiple classes only when they are small, closely related
+  types such as BLoC states/events or a `StatefulWidget`'s `State`.
+- Control flow style: Avoid early returns. Use explicit `if` and `else`
+  branches, even when one branch only returns. Prefer positive conditions and
+  put the success branch first, such as `if (saved) { ... } else { ... }`.
+  Apply this to new and changed code; do not refactor untouched code just to
+  satisfy this rule. An early return is allowed only when an `if`/`else`
+  would clearly make a long function harder to read, such as several guard
+  checks at its start. Keep this exception rare.
+  Bad: `if (!saved) return false; return syncLanguage(languageIsoCode);`
+  Good: `if (saved) { return syncLanguage(languageIsoCode); } else { return false; }`
+- Block bodies: Prefer a block body over `=>` when the full expression on the
+  right-hand side does not fit on one line. Use `=>` when the expression fits
+  fully on one line.
+- Type safety: Prefer `Object?` over `dynamic` for values whose type is
+  unknown. Avoid `as` casts; use type checks and promotion where possible.
 - Error handling: Never use empty catch blocks (e.g. `catch (_) {}`) as crutches. Always check supported platforms and provide alternative implementations for unsupported platforms rather than swallowing errors with empty catch blocks. Always log, record, or handle caught exceptions meaningfully.
 
 5) Integration points & external dependencies

@@ -1,0 +1,7 @@
+<resources>
+    <string name="widget_question_name">Life Coach Question</string>
+    <string name="widget_question_description">A daily question to help you reflect.</string>
+    <string name="widget_question_refresh">Another question</string>
+    <string name="widget_question_hint">Tap to answer</string>
+    <string name="widget_question_preview">If you could achieve only one goal in 24 hours, which one would have the greatest positive effect on your life?</string>
+</resources>

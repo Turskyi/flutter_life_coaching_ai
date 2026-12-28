@@ -9,6 +9,16 @@ final class LoadingInitialChatStateEvent extends ChatEvent {
   const LoadingInitialChatStateEvent();
 }
 
+final class OpenWidgetQuestionChatEvent extends ChatEvent {
+  const OpenWidgetQuestionChatEvent({
+    required this.questionId,
+    required this.instanceId,
+  });
+
+  final String questionId;
+  final String instanceId;
+}
+
 final class SendMessageEvent extends ChatEvent {
   const SendMessageEvent(this.message);
 
